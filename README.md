@@ -33,7 +33,9 @@ Quizet testar användarens kunskaper inom HTML, CSS och JavaScript. Användaren 
 - Fokusmarkeringar för tangentbordsnavigering.
 - Tydliga färger för att skilja mellan rätt, fel och delvis rätt svar.
 
-## Testa Spela?
+## Testa Spela? (Använd Länk)
+
+https://antonhellstrom3-a11y.github.io/Ankademin-quiz-projektarbete/
 
 
 
