@@ -1,0 +1,85 @@
+@use "variables" as *;
+
+body {
+    background-color: $background-color;
+    color: $text-color;
+}
+
+body.dark-theme {
+    background-color: #14161B;
+    color: #FFFFFF;
+    button{
+        background-color: gray;
+        &:hover{
+            background-color: lighten(gray,10%);
+        }
+    }
+}
+#questions {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+button{
+    background: $primary-color;
+    padding: 12px 20px;
+    font-size: 6px;
+    font-weight: bold;
+    width: auto;
+
+    &:hover{
+        background: darken($primary-color, 10%);
+        transform: translateY(-5px);
+    }
+}
+#quiz-container {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px;
+}
+
+.bad {
+    color: $wrong-color;
+}
+
+.medium{
+    color: $primary-color;
+}
+
+.good{
+    color: $correct-color;
+}
+
+#meter{
+    width: 250px;
+    height: 25px;
+    background:white;
+}
+#meter-fill{
+    height: 100%;
+    width: 0%;
+    background: green;
+    transition: width 1s ease;
+}
+#answers label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+#answers input[type="radio"] {
+    accent-color: #4a90e2;
+    
+}
+#feedback {
+    min-height: 3em;
+}
+#next-question {
+    display: flex;
+    position: absolute;
+    
+    
+    right: 20px;
+    
+}
