@@ -7,6 +7,12 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 body.dark-theme {
   background-color: #141923;
   color: #ffffff;
@@ -76,7 +82,7 @@ button:hover {
 }
 
 .medium {
-  color: #6aeabb;
+  color: #e7940e;
   font-weight: bold;
 }
 
@@ -91,6 +97,7 @@ button:hover {
   background-color: #dce1e8;
   border-radius: 20px;
   overflow: hidden;
+  margin-top: -1rem;
 }
 
 #meter-fill {
@@ -130,8 +137,6 @@ button:hover {
 
 #next-question {
   display: flex;
-  position: absolute;
-  right: 80px;
   background-color: #6aeabb;
   color: rgb(17, 3, 3);
   padding: 10px 20px;
@@ -158,6 +163,7 @@ button:hover {
   padding: 2rem;
   border-radius: 16px;
   text-align: center;
+  height: 25px;
 }
 #result-container p {
   font-size: 18px;
@@ -190,4 +196,8 @@ button:hover {
 #answers label:focus-within {
   outline: 3px solid #6aeabb;
   outline-offset: 3px;
+}
+
+#themeSwitch {
+  border-radius: 8px;
 }/*# sourceMappingURL=style.css.map */

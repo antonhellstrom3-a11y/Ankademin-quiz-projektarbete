@@ -98,6 +98,7 @@ const questions = [
 let currentQuestion = 0;
 let correctCount = 0;
 let questionResults = [];
+let timeLeft = 30;
 let theme = document.querySelector("#themeSwitch");
 let meterFill = document.querySelector("#meter-fill");
 let resultText = document.querySelector("#result-text");
@@ -109,6 +110,7 @@ let nextBtn = document.querySelector("#next-question");
 let fragaNumber = document.querySelector("#question-number");
 let feedBack = document.querySelector("#feedback");
 let reviewContainer = document.querySelector("#review-container");
+let timer = document.querySelector("#timer");
 theme.addEventListener("click",() => {
     document.body.classList.toggle("dark-theme");
     if(document.body.classList.contains("dark-theme")){
@@ -117,8 +119,24 @@ theme.addEventListener("click",() => {
         theme.textContent = "mörkt tema"
     }
 })
+ 
+let countDown;
 function showQuestion() {
     nextBtn.disabled = true;
+    clearInterval(countDown);
+    timeLeft = 30;
+    countDown = setInterval(() =>{
+    timeLeft--;
+    timer.textContent = timeLeft;
+    if (timeLeft <= 0) {
+        clearInterval(countDown);
+    }
+    if(timeLeft < 10){
+        timer.classList.add("bad");
+    }
+    
+
+    }, 1000);
     nextBtn.textContent = "Kontrollera svar";
     fragor.textContent = questions[currentQuestion].question;
     fragaNumber.textContent = `Fråga ${currentQuestion+1} av ${questions.length}`;
