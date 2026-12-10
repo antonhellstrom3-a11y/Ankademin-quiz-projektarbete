@@ -269,15 +269,24 @@ nextBtn.addEventListener("click", () => {
             if (selectedAnswers[0] === questions[currentQuestion].correctAnswer) {
                 points = 1;
             }
-        } else {
+        } else{
             const correctAnswers = questions[currentQuestion].correctAnswers;
 
             const correctSelected = selectedAnswers.filter((answer) => {
-                return correctAnswers.includes(answer);
+             return correctAnswers.includes(answer);
             });
 
+                const wrongSelected = selectedAnswers.some((answer) => {
+                return !correctAnswers.includes(answer);
+                });
+
+                if (wrongSelected) {
+             points = 0;
+                } else {
             points = correctSelected.length / correctAnswers.length;
-        }
+            }
+              }
+            
 
         correctCount += points;
         
