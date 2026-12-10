@@ -41,6 +41,6 @@ https://antonhellstrom3-a11y.github.io/Ankademin-quiz-projektarbete/
 
 ## Syfte med projektet
 
-Syftet med projektet är att utveckla kunskaper inom HTML, SCSS och JavaScript genom att skapa en interaktiv quizapplikation.
+Syftet med projektet är att utveckla kunskaper inom JavaScript genom att skapa en interaktiv quizapplikation.
 
 Under arbetet har jag bland annat fått öva på DOM-manipulation, händelsehantering, arrayer, objekt, funktioner, villkor och dynamisk uppdatering av innehåll på en webbsida.
