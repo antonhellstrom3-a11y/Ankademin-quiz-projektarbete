@@ -102,7 +102,7 @@ button{
     background-color: #dce1e8;
     border-radius: 20px;
     overflow: hidden;
-    margin-top: -1rem;
+    
 }
 #meter-fill{
     height: 100%;
@@ -163,6 +163,7 @@ button{
     background-color: $light-card;
     max-width: 600px;
     margin: 2rem auto;
+    
     padding: 2rem;
     border-radius: 16px;
     text-align: center;
@@ -171,7 +172,7 @@ button{
     p{
         font-size: 18px;
         line-height: 1.5;
-        margin-bottom: 20px;
+        
     }
 
     
@@ -179,7 +180,8 @@ button{
 #result-text {
     font-size: 22px;
     font-weight: bold;
-    margin-bottom: 20px;
+    margin-bottom: 5px;
+    margin-top: -28px;
 }
 #review-container{
     margin-top: 30px;

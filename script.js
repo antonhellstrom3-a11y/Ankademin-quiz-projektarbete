@@ -111,6 +111,9 @@ let fragaNumber = document.querySelector("#question-number");
 let feedBack = document.querySelector("#feedback");
 let reviewContainer = document.querySelector("#review-container");
 let timer = document.querySelector("#timer");
+
+
+
 theme.addEventListener("click",() => {
     document.body.classList.toggle("dark-theme");
     if(document.body.classList.contains("dark-theme")){
@@ -121,6 +124,14 @@ theme.addEventListener("click",() => {
 })
  
 let countDown;
+function getCorrectAnswers(current) {
+    if (current.type === "radio") {
+        return [current.correctAnswer];
+    } else {
+        return current.correctAnswers;
+    }
+}
+
 function showQuestion() {
     nextBtn.disabled = true;
     clearInterval(countDown);
@@ -130,13 +141,26 @@ function showQuestion() {
     timer.textContent = timeLeft;
     if (timeLeft <= 0) {
         clearInterval(countDown);
-    }
-    if(timeLeft < 10){
-        timer.classList.add("bad");
-    }
-    
+        const current = questions[currentQuestion];
+        
+        questionResults.push({
+            question: questions[currentQuestion].question,
+            selectedAnswers: [],
+            correctAnswers: getCorrectAnswers(current),
+            points: 0
+        })
+        currentQuestion++
+        if(currentQuestion >= questions.length){
+            showResult();
+        }else{
+            showQuestion();
+        }
 
+        
+        
+    }
     }, 1000);
+
     nextBtn.textContent = "Kontrollera svar";
     fragor.textContent = questions[currentQuestion].question;
     fragaNumber.textContent = `Fråga ${currentQuestion+1} av ${questions.length}`;
@@ -200,13 +224,44 @@ function showReview() {
 
 showQuestion()
 
+function showResult() {
+    let procentCount = correctCount / questions.length * 100;
+            meterFill.style.width = `${procentCount}%`;
+            
 
+            if (procentCount < 50) {
+                meterFill.style.backgroundColor = "red";
+            } else if (procentCount <= 75) {
+                meterFill.style.backgroundColor = "orange";
+            } else {
+                meterFill.style.backgroundColor = "green";
+            }
+            showReview();
+
+            nextBtn.disabled = true;
+            quizContainer.style.display = "none";
+
+            resultText.textContent = `Du fick ${correctCount} av ${questions.length} möjliga poäng`;
+
+            if (procentCount < 50) {
+                resultText.classList.add("bad");
+                resultText.textContent += " Du blev underkänd.";
+            } else if (procentCount <= 75) {
+                resultText.classList.add("medium");
+                resultText.textContent += " Bra jobbat!";
+            } else {
+                resultText.classList.add("good");
+                resultText.textContent += " Riktigt bra jobbat!";
+            }
+}
 
 nextBtn.addEventListener("click", () => {
+    
     if (nextBtn.textContent === "Kontrollera svar") {
         const selectedAnswers = Array.from(
             answers.querySelectorAll("input:checked")
         ).map(input => input.value);
+        clearInterval(countDown);
 
         let points = 0;
 
@@ -225,18 +280,15 @@ nextBtn.addEventListener("click", () => {
         }
 
         correctCount += points;
+        
         const current = questions[currentQuestion];
-
-        const correctAnswers = current.type === "radio"
-        ? [current.correctAnswer]
-        : current.correctAnswers;
 
         questionResults.push({
         question: current.question,
         selectedAnswers: selectedAnswers,
-        correctAnswers: correctAnswers,
+        correctAnswers: getCorrectAnswers(current),
         points: points
-});
+        });
 
         let progress = (currentQuestion + 1) / questions.length * 100;
         meterFill.style.width = `${progress}%`;
@@ -266,34 +318,7 @@ nextBtn.addEventListener("click", () => {
         currentQuestion++;
 
         if (currentQuestion >= questions.length) {
-            let procentCount = correctCount / questions.length * 100;
-            meterFill.style.width = `${procentCount}%`;
-            
-
-            if (procentCount < 50) {
-                meterFill.style.backgroundColor = "red";
-            } else if (procentCount <= 75) {
-                meterFill.style.backgroundColor = "orange";
-            } else {
-                meterFill.style.backgroundColor = "green";
-            }
-            showReview();
-
-            nextBtn.disabled = true;
-            quizContainer.style.display = "none";
-
-            resultText.textContent = `Du fick ${correctCount} av ${questions.length} möjliga poäng`;
-
-            if (procentCount < 50) {
-                resultText.classList.add("bad");
-                resultText.textContent += " Du blev underkänd.";
-            } else if (procentCount <= 75) {
-                resultText.classList.add("medium");
-                resultText.textContent += " Bra jobbat!";
-            } else {
-                resultText.classList.add("good");
-                resultText.textContent += " Riktigt bra jobbat!";
-            }
+            showResult();
 
         } else {
             showQuestion();

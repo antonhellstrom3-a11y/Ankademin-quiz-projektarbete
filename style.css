@@ -82,7 +82,7 @@ button:hover {
 }
 
 .medium {
-  color: #e7940e;
+  color: #6aeabb;
   font-weight: bold;
 }
 
@@ -97,7 +97,6 @@ button:hover {
   background-color: #dce1e8;
   border-radius: 20px;
   overflow: hidden;
-  margin-top: -1rem;
 }
 
 #meter-fill {
@@ -168,13 +167,13 @@ button:hover {
 #result-container p {
   font-size: 18px;
   line-height: 1.5;
-  margin-bottom: 20px;
 }
 
 #result-text {
   font-size: 22px;
   font-weight: bold;
-  margin-bottom: 20px;
+  margin-bottom: 5px;
+  margin-top: -28px;
 }
 
 #review-container {
