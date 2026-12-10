@@ -1,206 +1,200 @@
 @use "variables" as *;
 
 body {
-    background-color: $light-background;
-    color: $light-text;
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0;
-    padding: 2rem;
-    transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: $light-background;
+  color: $light-text;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 2rem;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
-header{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 body.dark-theme {
-    background-color: $dark-background;
+  background-color: $dark-background;
+  color: $dark-text;
+
+  button {
+    background-color: $dark-card;
     color: $dark-text;
 
-    button {
-        background-color: $dark-card;
-        color: $dark-text;
-
-        &:hover {
-            background-color: lighten($dark-card, 10%);
-        }
+    &:hover {
+      background-color: lighten($dark-card, 10%);
     }
+  }
 
-    #quiz-container {
-        background-color: $dark-card;
-        color: $dark-text;
-    }
-    #answers label {
+  #quiz-container {
+    background-color: $dark-card;
+    color: $dark-text;
+  }
+  #answers label {
     background-color: #303b4b;
 
     &:hover {
-        background-color: #3d4b5e;
+      background-color: #3d4b5e;
     }
-
-}
-#result-container {
+  }
+  #result-container {
     background-color: $dark-card;
     color: $dark-text;
-}
-#review-container > div {
+  }
+  #review-container > div {
     background-color: #303b4b;
     color: $dark-text;
-}
-#next-question{
+  }
+  #next-question {
     background-color: $dark-card;
     color: $dark-text;
-    border:solid 2px #d5deed;
-}
+    border: solid 2px #d5deed;
+  }
 }
 #questions {
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    font-size: 14px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 14px;
 }
 
-button{
-    background: $primary-color;
-    padding: 12px 20px;
-    font-size: 6px;
-    font-weight: bold;
-    width: auto;
+button {
+  background: $primary-color;
+  padding: 12px 20px;
+  font-size: 12px;
+  font-weight: bold;
+  width: auto;
 
-    &:hover{
-        background: darken($primary-color, 10%);
-        transform: translateY(-5px);
-    }
+  &:hover {
+    background: darken($primary-color, 10%);
+    transform: translateY(-5px);
+  }
 }
 #quiz-container {
-    background-color: $light-card;
-    max-width: 600px;
-    margin: 2rem auto;
-    padding: 2rem;
-    border-radius: 16px;
-    transition: background-color 0.3s ease;
+  background-color: $light-card;
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 16px;
+  transition: background-color 0.3s ease;
 }
 
 .bad {
-    color: $wrong-color;
-    font-weight: bold;
+  color: $wrong-color;
+  font-weight: bold;
 }
 
-.medium{
-    color: $partial-color;
-    font-weight: bold;
+.medium {
+  color: $partial-color;
+  font-weight: bold;
 }
 
-.good{
-    color: $correct-color;
-    font-weight: bold;
+.good {
+  color: $correct-color;
+  font-weight: bold;
 }
 
-#meter{
-    width: 100%;
-    height: 20px;
-    background-color: #dce1e8;
-    border-radius: 20px;
-    overflow: hidden;
-    
+#meter {
+  width: 100%;
+  height: 20px;
+  background-color: #dce1e8;
+  border-radius: 20px;
+  overflow: hidden;
 }
-#meter-fill{
-    height: 100%;
-    width: 0%;
-    border-radius: 20px;
-    background: green;
-    transition: width 1s ease;
+#meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
+  background: green;
+  transition: width 1s ease;
 }
 #answers label {
-    display: block;
-    margin-bottom: 10px;
-    padding: 12px;
-    font-size: 14px;
-    border-radius: 8px;
-    cursor: pointer;
+  display: block;
+  margin-bottom: 10px;
+  padding: 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
 }
 #answers label {
-    background-color: #e8edf5;
-    transition: background-color 0.2s ease;
+  background-color: #e8edf5;
+  transition: background-color 0.2s ease;
 
-    &:hover {
-        background-color: #d5deed;
-        transform: translateY(-5px);
-    }
+  &:hover {
+    background-color: #d5deed;
+    transform: translateY(-5px);
+  }
 }
 #answers input[type="radio"] {
-    accent-color: #4a90e2;
-    margin-right: 8px;
-    
+  accent-color: #4a90e2;
+  margin-right: 8px;
 }
 #feedback {
-    min-height: 3em;
+  min-height: 3em;
 }
 #next-question {
-    display: flex;
-    
-    background-color: $primary-color;
-    color: rgb(17, 3, 3);
-    padding: 10px 20px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    &:hover{
-        filter: brightness(90%);
-    }
-    &:disabled{
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
-    &:focus-visible{
-        outline: 3px solid $primary-color;
-        outline-offset: 4px;
-    }
+  display: flex;
 
-    
+  background-color: $primary-color;
+  color: rgb(17, 3, 3);
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  &:hover {
+    filter: brightness(90%);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  &:focus-visible {
+    outline: 3px solid $primary-color;
+    outline-offset: 4px;
+  }
 }
 #result-container {
-    background-color: $light-card;
-    max-width: 600px;
-    margin: 2rem auto;
-    
-    padding: 2rem;
-    border-radius: 16px;
-    text-align: center;
-    height: 25px;
+  background-color: $light-card;
+  max-width: 600px;
+  margin: 2rem auto;
 
-    p{
-        font-size: 18px;
-        line-height: 1.5;
-        
-    }
+  padding: 2rem;
+  border-radius: 16px;
+  text-align: center;
+  height: 25px;
 
-    
+  p {
+    font-size: 18px;
+    line-height: 1.5;
+  }
 }
 #result-text {
-    font-size: 22px;
-    font-weight: bold;
-    margin-bottom: 5px;
-    margin-top: -28px;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  margin-top: -28px;
 }
-#review-container{
-    margin-top: 30px;
-    text-align: left;
-    h3{
-        font-size: 17px;
-        margin-bottom: 12px;
-    }
+#review-container {
+  margin-top: 30px;
+  text-align: left;
+  h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+  }
 }
 #review-container > div {
-    background-color: #e8edf5;
-    padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 10px;
+  background-color: #e8edf5;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
 }
-#answers label:focus-within{
-    outline: 3px solid $primary-color;
-    outline-offset: 3px;
+#answers label:focus-within {
+  outline: 3px solid $primary-color;
+  outline-offset: 3px;
 }
-#themeSwitch{
-    border-radius: 8px;
+#themeSwitch {
+  border-radius: 8px;
 }
