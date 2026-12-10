@@ -1,6 +1,6 @@
 # Ankademin Quiz
 
-Ett interaktivt quiz utvecklat som ett projekt inom webbutveckling på Nackademin.
+Ett interaktivt quiz utvecklat som ett projekt inom Frontend-utveckling på Nackademin.
 
 Quizet testar användarens kunskaper inom HTML, CSS och JavaScript. Användaren får direkt feedback på sina svar och kan efter avslutat quiz se sitt resultat samt en genomgång av samtliga frågor.
 
